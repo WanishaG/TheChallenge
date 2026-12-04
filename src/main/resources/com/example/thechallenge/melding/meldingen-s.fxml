@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="820.0" prefWidth="1280.0" styleClass="root-pane"
+            stylesheets="@meldingen.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- ===================== TOP: navbar ===================== -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="36.0" styleClass="navbar">
+            <padding><Insets bottom="16.0" left="28.0" right="28.0" top="16.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane styleClass="logo-box">
+                    <Label styleClass="logo-letter" text="W"/>
+                </StackPane>
+                <Label styleClass="logo-text" text="WattWijk"/>
+            </HBox>
+
+            <Label styleClass="nav-link" text="Verbruik"/>
+            <Label styleClass="nav-link" text="Buurt"/>
+            <Label styleClass="nav-link, nav-link-active" text="Meldingen"/>
+            <Label styleClass="nav-link" text="Instellingen"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label styleClass="streak" text="6 dagen streak"/>
+            <StackPane styleClass="avatar">
+                <Label styleClass="avatar-text" text="WA"/>
+            </StackPane>
+        </HBox>
+    </top>
+
+    <!-- ===================== CENTER: inhoud ===================== -->
+    <center>
+        <VBox spacing="24.0">
+            <padding><Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/></padding>
+
+            <!-- Kop -->
+            <VBox spacing="6.0">
+                <Label styleClass="page-title" text="Meldingen"/>
+                <Label styleClass="page-subtitle" text="Op het juiste moment weten wat je kunt doen om te besparen"/>
+            </VBox>
+
+            <!-- Twee kolommen -->
+            <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+
+                <!-- ========== LINKS ========== -->
+                <VBox spacing="20.0" HBox.hgrow="ALWAYS" prefWidth="600.0">
+
+                    <!-- Actuele melding (oranje rand links) -->
+                    <VBox spacing="12.0" styleClass="card, card-alert">
+                        <padding><Insets bottom="28.0" left="28.0" right="28.0" top="24.0"/></padding>
+                        <Label styleClass="card-label" text="VANDAAG, 17:30"/>
+                        <Label styleClass="alert-title" text="Piekuur: 18:00 tot 20:00"/>
+                        <Label styleClass="alert-text" wrapText="true"
+                               text="Stroom is nu duurder en het net is druk. Zet de wasmachine en vaatwasser na 23:00 aan en bespaar ongeveer € 1,80."/>
+                        <HBox spacing="12.0">
+                            <padding><Insets top="10.0"/></padding>
+                            <Button styleClass="primary-btn" text="Herinner me om 23:00"/>
+                            <Button styleClass="secondary-btn" text="Negeren"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Eerdere meldingen -->
+                    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                        <padding><Insets bottom="20.0" left="24.0" right="24.0" top="24.0"/></padding>
+                        <Label styleClass="card-label" text="EERDERE MELDINGEN">
+                            <VBox.margin><Insets bottom="12.0"/></VBox.margin>
+                        </Label>
+
+                        <HBox spacing="6.0" styleClass="history-row">
+                            <Label styleClass="history-time" text="Gisteren 14:00"/>
+                            <Label styleClass="history-text" text="Goedkoop moment: tijd voor de wasmachine"/>
+                        </HBox>
+                        <HBox spacing="6.0" styleClass="history-row">
+                            <Label styleClass="history-time" text="Gisteren 09:10"/>
+                            <Label styleClass="history-text" text="Je staat 1 plek hoger in de buurt"/>
+                        </HBox>
+                        <HBox spacing="6.0" styleClass="history-row">
+                            <Label styleClass="history-time" text="Zondag 20:05"/>
+                            <Label styleClass="history-text" text="Streak van 5 dagen behaald"/>
+                        </HBox>
+                        <HBox spacing="6.0" styleClass="history-row">
+                            <Label styleClass="history-time" text="Zaterdag 17:30"/>
+                            <Label styleClass="history-text" text="Piekuur: verbruik 12% lager dan gebruikelijk"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- ========== RECHTS: grafiek ========== -->
+                <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="640.0">
+                    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+                    <Label styleClass="card-label" text="VERWACHT VERBRUIK VANDAAG PER UUR"/>
+
+                    <Region prefHeight="30.0"/>
+
+                    <!-- Staafdiagram: elke staaf is een Region met een vaste hoogte -->
+                    <HBox alignment="BOTTOM_CENTER" spacing="6.0">
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="50.0"/><Label styleClass="hour" text="00"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="34.0"/><Label styleClass="hour" text="01"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="34.0"/><Label styleClass="hour" text="02"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="34.0"/><Label styleClass="hour" text="03"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="34.0"/><Label styleClass="hour" text="04"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="50.0"/><Label styleClass="hour" text="05"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="06"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="120.0"/><Label styleClass="hour" text="07"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="103.0"/><Label styleClass="hour" text="08"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="09"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="10"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="103.0"/><Label styleClass="hour" text="11"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="103.0"/><Label styleClass="hour" text="12"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="13"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="14"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="85.0"/><Label styleClass="hour" text="15"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="103.0"/><Label styleClass="hour" text="16"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="137.0"/><Label styleClass="hour" text="17"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-peak" prefHeight="220.0"/><Label styleClass="hour" text="18"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-peak" prefHeight="205.0"/><Label styleClass="hour" text="19"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="137.0"/><Label styleClass="hour" text="20"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="103.0"/><Label styleClass="hour" text="21"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-normal" prefHeight="68.0"/><Label styleClass="hour" text="22"/></VBox>
+                        <VBox alignment="BOTTOM_CENTER" spacing="6.0"><Region styleClass="bar, bar-cheap" prefHeight="50.0"/><Label styleClass="hour" text="23"/></VBox>
+                    </HBox>
+
+                    <!-- Legenda -->
+                    <VBox spacing="8.0">
+                        <padding><Insets top="16.0"/></padding>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Region styleClass="legend-dot, bar-peak"/>
+                            <Label styleClass="legend-text" text="Piekuur (duurder), 18:00 tot 20:00"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Region styleClass="legend-dot, bar-cheap"/>
+                            <Label styleClass="legend-text" text="Goedkoop moment, 23:00 tot 06:00"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Region styleClass="legend-dot, bar-normal"/>
+                            <Label styleClass="legend-text" text="Normaal tarief"/>
+                        </HBox>
+                    </VBox>
+
+                    <Label styleClass="footnote" wrapText="true"
+                           text="Verwacht verbruik is gebaseerd op je gemiddelde van de afgelopen 4 weken.">
+                        <VBox.margin><Insets top="24.0"/></VBox.margin>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
