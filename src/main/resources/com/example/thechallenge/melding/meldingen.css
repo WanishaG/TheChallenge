@@ -1,0 +1,99 @@
+.root-pane {
+    -fx-background-color: #0b1016;
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+/* ---------- Navbar ---------- */
+.
+/* ---------- Kop ---------- */
+.page-title    { -fx-text-fill: #ffffff; -fx-font-size: 30; -fx-font-weight: bold; }
+.page-subtitle { -fx-text-fill: #9aa7b3; -fx-font-size: 15; }
+
+/* ---------- Kaarten ---------- */
+.card {
+    -fx-background-color: #111a22;
+    -fx-background-radius: 14;
+    -fx-border-color: #1e2a35;
+    -fx-border-radius: 14;
+}
+/* Actuele melding: oranje rand aan de linkerkant */
+.card-alert {
+    -fx-border-color: #1e2a35 #1e2a35 #1e2a35 #f5b324;
+    -fx-border-width: 1 1 1 4;
+}
+.card-label {
+    -fx-text-fill: #9aa7b3;
+    -fx-font-size: 11;
+}
+
+/* ---------- Actuele melding ---------- */
+.alert-title { -fx-text-fill: #ffffff; -fx-font-size: 26; -fx-font-weight: bold; }
+.alert-text  { -fx-text-fill: #d5dde4; -fx-font-size: 15; -fx-line-spacing: 4; }
+
+.primary-btn {
+    -fx-background-color: #26cdb9;
+    -fx-text-fill: #0b1016;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 11 22 11 22;
+    -fx-cursor: hand;
+}
+.secondary-btn {
+    -fx-background-color: #0e151c;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: #26323d;
+    -fx-border-radius: 8;
+    -fx-padding: 11 22 11 22;
+    -fx-cursor: hand;
+}
+
+/* ---------- Eerdere meldingen ---------- */
+.history-row {
+    -fx-padding: 12 10 12 10;
+    -fx-background-radius: 8;
+    -fx-border-color: #1e2a35 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.history-row:hover {
+    -fx-background-color: #16212b;
+    -fx-cursor: hand;
+}
+.history-row-selected {
+    -fx-background-color: #1a2733;
+    -fx-border-color: #1e2a35 transparent transparent #26cdb9;
+    -fx-border-width: 1 0 0 3;
+}
+.history-row-selected .history-time {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+.history-row-selected .history-text {
+    -fx-text-fill: #d5dde4;
+}
+
+/* ---------- Grafiek ---------- */
+.bar {
+    -fx-min-width: 22; -fx-pref-width: 22; -fx-max-width: 22;
+    -fx-background-radius: 3 3 0 0;
+}
+.bar-normal { -fx-background-color: #1fa896; }
+.bar-cheap  { -fx-background-color: #5b8ae6; }
+.bar-peak   { -fx-background-color: #f5b324; }
+
+.hour { -fx-text-fill: #6f7d89; -fx-font-size: 10; }
+
+.legend-dot {
+    -fx-min-width: 12; -fx-pref-width: 12; -fx-max-width: 12;
+    -fx-min-height: 12; -fx-pref-height: 12; -fx-max-height: 12;
+    -fx-background-radius: 2;
+}
+.legend-text { -fx-text-fill: #d5dde4; -fx-font-size: 13; }
+.footnote    { -fx-text-fill: #8b98a5; -fx-font-size: 13; }
+.bar:hover {
+    -fx-opacity: 0.75;
+    -fx-cursor: hand;
+}
