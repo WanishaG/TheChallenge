@@ -1,0 +1,96 @@
+/* BUURTRANGLIJST */
+.buurt-container {
+    -fx-spacing: 22px;
+}
+
+/* KOLOMMEN: zorgen dat kop en rijen precies onder elkaar staan */
+.col-rank   { -fx-min-width: 60px;  -fx-pref-width: 60px; }
+.col-name   { -fx-min-width: 200px; -fx-pref-width: 200px; }
+.col-usage  { -fx-min-width: 120px; -fx-pref-width: 120px; }
+.col-saving { -fx-min-width: 120px; -fx-pref-width: 120px; }
+.col-streak { -fx-min-width: 90px;  -fx-pref-width: 90px; }
+.col-level  { -fx-min-width: 110px; -fx-pref-width: 110px; }
+
+/* KOP VAN DE RANGLIJST */
+.ranking-card {
+    -fx-spacing: 4px;
+}
+
+.ranking-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12px 10px 12px;
+}
+
+.table-head {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* RIJEN */
+.ranking-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13px 12px 13px 12px;
+    -fx-border-color: #252D3A transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.ranking-row-me {
+    -fx-background-color: #17332F;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+}
+
+.rank-cell {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 13px;
+}
+
+.saving-cell {
+    -fx-text-fill: #20B5A6;
+}
+
+.ranking-row-me .rank-cell {
+    -fx-font-weight: bold;
+}
+
+/* RECHTERKOLOM */
+.side-column {
+    -fx-spacing: 20px;
+}
+
+.position-value {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+}
+
+.position-sub {
+    -fx-text-fill: #C9D1D9;
+    -fx-font-size: 15px;
+}
+
+.info-card {
+    -fx-spacing: 14px;
+}
+
+.info-text {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 4px;
+}
+
+.primary-button {
+    -fx-background-color: #20B5A6;
+    -fx-text-fill: #071411;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 11px 18px 11px 18px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2BC7B7;
+}

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:controller="com.example.thechallenge.BuurtController" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <stylesheets>
+        <URL value="@dashboard.css"/>
+        <URL value="@buurtranglijst.css"/>
+    </stylesheets>
+    <top>
+        <fx:include fx:id="navbar" source="navbar.fxml"/>
+    </top>
+    <center>
+        <VBox BorderPane.alignment="CENTER">
+            <styleClass>
+                <String fx:value="dashboard-container"/>
+                <String fx:value="buurt-container"/>
+            </styleClass>
+            <children>
+                <HBox styleClass="header-section">
+                    <children>
+                        <VBox styleClass="title-section" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="heading" text="Jouw buurt"/>
+                                <Label styleClass="subheading"
+                                       text="Vergelijk je verbruik en besparing met huishoudens in je buurt."/>
+                            </children>
+                        </VBox>
+                        <HBox styleClass="period-selector">
+                            <children>
+                                <Button fx:id="todayButton" onAction="#toonVandaag" mnemonicParsing="false" styleClass="period-button"
+                                        text="Vandaag"/>
+                                <Button fx:id="weekButton" onAction="#toonWeek" mnemonicParsing="false" styleClass="period-button-active"
+                                        text="Deze week"/>
+                                <Button fx:id="monthButton" onAction="#toonMaand" mnemonicParsing="false" styleClass="period-button"
+                                        text="Deze maand"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+                <GridPane styleClass="charts-container" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="68.0"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="32.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints vgrow="ALWAYS"/>
+                    </rowConstraints>
+                    <children>
+                        <VBox>
+                            <styleClass>
+                                <String fx:value="chart-card"/>
+                                <String fx:value="ranking-card"/>
+                            </styleClass>
+                            <children>
+                                <HBox styleClass="ranking-header">
+                                    <children>
+                                        <Label text="PLAATS">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-rank"/>
+                                            </styleClass>
+                                        </Label>
+                                        <Label text="HUISHOUDEN">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-name"/>
+                                            </styleClass>
+                                        </Label>
+                                        <Label text="VERBRUIK">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-usage"/>
+                                            </styleClass>
+                                        </Label>
+                                        <Label text="BESPARING">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-saving"/>
+                                            </styleClass>
+                                        </Label>
+                                        <Label text="STREAK">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-streak"/>
+                                            </styleClass>
+                                        </Label>
+                                        <Label text="NIVEAU">
+                                            <styleClass>
+                                                <String fx:value="table-head"/>
+                                                <String fx:value="col-level"/>
+                                            </styleClass>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <VBox fx:id="rankingRows">
+                                    <children>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="1">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Viktor K.">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="58,2 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="19%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="14 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Kampioen">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="2">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Jan de W.">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="60,1 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="16%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="11 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Meester">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="3">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Bert de V.">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="60,5 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="14%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="5 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Uitdager">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="4">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Rens">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="60,9 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="13%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="9 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Uitdager">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox>
+                                            <styleClass>
+                                                <String fx:value="ranking-row"/>
+                                                <String fx:value="ranking-row-me"/>
+                                            </styleClass>
+                                            <children>
+                                                <Label text="5">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Jij">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="61,4 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="12%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="6 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Meester">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="6">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Fly with Me">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="64,0 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="10%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="4 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Meester">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="7">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Big Bob007">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="65,2 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="10%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="3 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Beginner">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="ranking-row">
+                                            <children>
+                                                <Label text="8">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-rank"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Sophie de J.">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-name"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="68,3 kWh">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-usage"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="7%">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="saving-cell"/>
+                                                        <String fx:value="col-saving"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="1 d">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-streak"/>
+                                                    </styleClass>
+                                                </Label>
+                                                <Label text="Beginner">
+                                                    <styleClass>
+                                                        <String fx:value="rank-cell"/>
+                                                        <String fx:value="col-level"/>
+                                                    </styleClass>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                        <VBox styleClass="side-column" GridPane.columnIndex="1">
+                            <children>
+                                <VBox styleClass="stat-card">
+                                    <children>
+                                        <Label styleClass="stat-title" text="JOUW POSITIE" />
+                                        <Label fx:id="positionLabel" styleClass="position-value" text="5e" />
+                                        <Label fx:id="positionTotalLabel" styleClass="position-sub" text="van 24 huishoudens" />
+                                        <Label fx:id="positionSavingLabel" styleClass="stat-comparison" text="12% besparing deze week" />
+                                    </children>
+                                </VBox>
+                                <VBox>
+                                    <styleClass><String fx:value="stat-card" /><String fx:value="info-card" /></styleClass>
+                                    <children>
+                                        <Label styleClass="stat-title" text="ZO WORDT VERGELEKEN" />
+                                        <Label styleClass="info-text" text="De ranglijst is gesorteerd op besparing ten opzichte van het eigen referentieverbruik." wrapText="true" />
+                                        <Label styleClass="info-text" text="Je ziet ook het verbruik in kWh." wrapText="true" />
+                                        <Button fx:id="savingsTipsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="Bekijk besparingstips" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
