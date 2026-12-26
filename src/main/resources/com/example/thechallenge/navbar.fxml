@@ -17,10 +17,10 @@
         </HBox>
         <HBox styleClass="navigation-section" HBox.hgrow="NEVER">
             <children>
-                <Button fx:id="usageButton" mnemonicParsing="false" styleClass="nav-button" text="Verbruik" HBox.hgrow="ALWAYS" />
+                <Button fx:id="usageButton" mnemonicParsing="false" onAction="#openDashboard" styleClass="nav-button" text="Verbruik" HBox.hgrow="ALWAYS" />
                 <Button fx:id="neighborhoodButton" mnemonicParsing="false" styleClass="nav-button" text="Buurt" HBox.hgrow="ALWAYS" />
                 <Button fx:id="notificationsButton" mnemonicParsing="false" styleClass="nav-button" text="Meldingen" HBox.hgrow="ALWAYS" />
-                <Button fx:id="settingsButton" mnemonicParsing="false" styleClass="nav-button" text="Instellingen" HBox.hgrow="ALWAYS" />
+                <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#openSettings" styleClass="nav-button" text="Instellingen" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
         <HBox styleClass="user-section" HBox.hgrow="ALWAYS">

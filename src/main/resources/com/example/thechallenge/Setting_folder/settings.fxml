@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="root" stylesheets="@settings.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.thechallenge.SettingsController">
+    <top>
+        <fx:include fx:id="navbar" source="../navbar.fxml" />
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" prefHeight="762.0" prefWidth="1224.0" styleClass="page-scroll">
+            <content>
+                <VBox spacing="16.0" styleClass="page">
+                    <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label styleClass="heading" text="Instellingen" />
+                                        <Label styleClass="subheading" text="Beheer je account, je slimme meter, je privacy en je meldingen" />
+                                    </children>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button fx:id="saveButton" mnemonicParsing="false" onAction="#onSave" styleClass="primary-button" text="Wijzigingen opslaan" />
+                            </children>
+                        </HBox>
+
+                        <GridPane hgap="16.0" vgap="16.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="SOMETIMES" />
+                                <RowConstraints vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <children>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="card-title" text="ACCOUNT" />
+                                        <Label styleClass="field-label" text="Naam" />
+                                        <TextField fx:id="nameField" styleClass="input" text="Waïl A." />
+                                        <Label styleClass="field-label" text="E-mailadres" />
+                                        <TextField fx:id="emailField" styleClass="input" text="naam@voorbeeld.nl" />
+                                        <Label styleClass="field-label" text="Wachtwoord" />
+                                        <PasswordField fx:id="passwordField" styleClass="input" text="geheim1234" />
+                                        <HBox spacing="10.0" styleClass="button-row">
+                                            <children>
+                                                <Button mnemonicParsing="false" styleClass="secondary-button" text="Wachtwoord wijzigen" />
+                                                <Button mnemonicParsing="false" styleClass="secondary-button" text="Uitloggen" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="card-title" text="SLIMME METER" />
+                                        <Label styleClass="status-ok" text="● Verbonden" />
+                                        <HBox styleClass="info-row">
+                                            <children>
+                                                <Label styleClass="info-key" text="Koppeling" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="info-value" text="P1-poort" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="info-row">
+                                            <children>
+                                                <Label styleClass="info-key" text="Laatste meting" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="info-value" text="vandaag, 10:42" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="info-row">
+                                            <children>
+                                                <Label styleClass="info-key" text="Gekoppeld sinds" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="info-value" text="3 september" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="10.0" styleClass="button-row">
+                                            <children>
+                                                <Button mnemonicParsing="false" styleClass="secondary-button" text="Opnieuw koppelen" />
+                                                <Button mnemonicParsing="false" styleClass="secondary-button" text="Koppeling verbreken" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="note" text="Valt de verbinding weg, dan toont het dashboard je laatste meting in plaats van nul." wrapText="true" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="card-title" text="PRIVACY" />
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Meedoen aan de buurtvergelijking" />
+                                                        <Label styleClass="setting-sub" text="Je besparing telt mee in de buurtranglijst" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" selected="true" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Anoniem in de ranglijst" />
+                                                        <Label styleClass="setting-sub" text="Buren zien &quot;Huishouden 12&quot; in plaats van je naam" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" selected="true" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Groepsgemiddelden delen" />
+                                                        <Label styleClass="setting-sub" text="Alleen gemiddelden van je buurt, zonder namen" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <Button mnemonicParsing="false" styleClass="secondary-button" text="Mijn gegevens downloaden" />
+                                        <Button mnemonicParsing="false" styleClass="danger-button" text="Gegevens verwijderen" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="card-title" text="MELDINGEN" />
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Piekuren" />
+                                                        <Label styleClass="setting-sub" text="Waarschuwing voordat stroom duurder wordt" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" selected="true" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Goedkope momenten" />
+                                                        <Label styleClass="setting-sub" text="Tip wanneer je beter de wasmachine aanzet" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" selected="true" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Wekelijks overzicht" />
+                                                        <Label styleClass="setting-sub" text="Elke maandag je verbruik van de vorige week" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Maximaal aantal meldingen" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox fx:id="maxNotificationsBox" styleClass="dropdown" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="card-title" text="HUISHOUDEN" />
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Aantal bewoners" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox fx:id="residentsBox" styleClass="dropdown" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Woningtype" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox fx:id="homeTypeBox" styleClass="dropdown" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Zonnepanelen" HBox.hgrow="ALWAYS" />
+                                                <ToggleButton mnemonicParsing="false" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Warmtepomp" HBox.hgrow="ALWAYS" />
+                                                <ToggleButton mnemonicParsing="false" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="note" text="Hiermee vergelijken we je alleen met vergelijkbare huishoudens, zodat de ranglijst eerlijk blijft." wrapText="true" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0" styleClass="card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="card-title" text="DOELEN" />
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Besparingsdoel per maand" />
+                                                        <Label styleClass="setting-sub" text="Ten opzichte van je eigen gemiddelde" />
+                                                    </children>
+                                                </VBox>
+                                                <ChoiceBox fx:id="goalBox" styleClass="dropdown" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <Label maxWidth="Infinity" styleClass="setting-title" text="Weergave van besparing" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox fx:id="displayBox" styleClass="dropdown" />
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="setting-row">
+                                            <children>
+                                                <VBox HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="setting-title" text="Punten en badges tonen" />
+                                                        <Label styleClass="setting-sub" text="Uitzetten als je alleen je verbruik wilt zien" />
+                                                    </children>
+                                                </VBox>
+                                                <ToggleButton mnemonicParsing="false" selected="true" styleClass="switch" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
