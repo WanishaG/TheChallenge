@@ -1,109 +1,25 @@
-/* ALGEMENE INSTELLINGEN */
+/* ALGEMENE ACHTERGROND */
 .root {
     -fx-background-color: #0B0F14;
     -fx-font-family: "Arial";
 }
 
-/* NAVIGATIEBALK */
-.navbar {
-    -fx-background-color: #0E131A;
-    -fx-border-color: transparent transparent #252D3A transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 15 35 15 35;
-    -fx-spacing: 30;
-    -fx-alignment: center-left;
-    -fx-min-height: 75px;
-    -fx-pref-height: 75px;
-}
-
-.logo-section {
-    -fx-spacing: 10;
-    -fx-alignment: center-left;
-}
-
-.logo {
-    -fx-background-color: #20B5A6;
-    -fx-text-fill: #071411;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-padding: 7 10 7 10;
-    -fx-background-radius: 9;
-}
-
-.brand-name {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 21px;
-    -fx-font-weight: bold;
-}
-
-.navigation-section {
-    -fx-spacing: 30;
-    -fx-alignment: center-left;
-}
-
-.nav-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #8993A2;
-    -fx-font-size: 15px;
-    -fx-cursor: hand;
-    -fx-padding: 10 0 10 0;
-}
-
-.nav-button:hover {
-    -fx-text-fill: #20B5A6;
-}
-
-.nav-button-active {
-    -fx-background-color: transparent;
-    -fx-text-fill: #20B5A6;
-    -fx-font-size: 15px;
-    -fx-border-color: transparent transparent #20B5A6 transparent;
-    -fx-border-width: 0 0 2 0;
-    -fx-padding: 10 0 10 0;
-}
-
-.user-section {
-    -fx-spacing: 15;
-    -fx-alignment: center-right;
-}
-
-.streak {
-    -fx-background-color: #171F2B;
-    -fx-text-fill: #FFB020;
-    -fx-font-size: 12px;
-    -fx-padding: 8 14 8 14;
-    -fx-background-radius: 20;
-    -fx-border-color: #252D3A;
-    -fx-border-radius: 20;
-}
-
-.profile {
-    -fx-background-color: #20B5A6;
-    -fx-text-fill: #071411;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-padding: 9 10 9 10;
-    -fx-background-radius: 50;
-}
-
 /* DASHBOARD CONTAINER */
 .dashboard-container {
     -fx-background-color: #0B0F14;
-    -fx-padding: 35 40 25 40;
-    -fx-spacing: 28;
-    -fx-fill-width: true;
+    -fx-spacing: 8px;
+    -fx-padding: 30px 40px 30px 40px;
 }
 
+/* DASHBOARD HEADER */
 .header-section {
-    -fx-alignment: center-left;
-    -fx-spacing: 20;
-    -fx-min-height: 75px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 20px;
 }
 
 .title-section {
-    -fx-spacing: 8;
-    -fx-alignment: center-left;
-    -fx-padding: 5 0 5 0;
+    -fx-spacing: 6px;
+    -fx-alignment: CENTER_LEFT;
 }
 
 .heading {
@@ -117,35 +33,21 @@
     -fx-font-size: 15px;
 }
 
-/* DAG / WEEK / MAAND KNOPPEN */
+/* PERIODE SELECTOR */
 .period-selector {
     -fx-spacing: 10px;
     -fx-alignment: CENTER_RIGHT;
-    -fx-min-width: 300px;
-    -fx-pref-width: 300px;
-    -fx-max-width: 300px;
-}
-
-.period-button,
-.period-button-active {
-    -fx-font-family: "Arial";
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-min-width: 85px;
-    -fx-pref-width: 85px;
-    -fx-max-width: 85px;
-    -fx-min-height: 42px;
-    -fx-pref-height: 42px;
-    -fx-padding: 10px 15px;
-    -fx-background-radius: 22px;
-    -fx-border-radius: 22px;
-    -fx-cursor: hand;
 }
 
 .period-button {
     -fx-background-color: #171F2B;
-    -fx-text-fill: #E8EDF3;
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 14px;
+    -fx-background-radius: 22px;
     -fx-border-color: #252D3A;
+    -fx-border-radius: 22px;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
 }
 
 .period-button:hover {
@@ -153,186 +55,24 @@
     -fx-border-color: #20B5A6;
 }
 
-/* ACTIVE BUTTON */
 .period-button-active {
     -fx-background-color: #17332F;
     -fx-text-fill: #20B5A6;
-    -fx-font-size: 16px;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-background-radius: 22px;
     -fx-border-color: #20B5A6;
     -fx-border-radius: 22px;
-    -fx-padding: 12px 22px;
-    -fx-min-width: 75px;
-    -fx-pref-width: 85px;
-    -fx-max-width: 100px;
-    -fx-min-height: 42px;
-    -fx-pref-height: 42px;
+    -fx-padding: 9px 18px;
     -fx-cursor: hand;
 }
 
-.stat-title {
-    -fx-text-fill: #8993A2;
-    -fx-font-size: 12px;
-}
-
-.stat-value {
-    -fx-text-fill: #E8EDF3;
-    -fx-font-size: 34px;
-    -fx-font-weight: bold;
-}
-
-.stat-comparison {
-    -fx-text-fill: #50C878;
-    -fx-font-size: 14px;
-}
-
-/* ONDERSTE DASHBOARDGEDEELTE */
-.charts-container {
-    -fx-spacing: 20;
-    -fx-alignment: center;
-}
-
-.chart-card,
-.usage-card {
-    -fx-background-color: #121925;
-    -fx-background-radius: 16;
-    -fx-border-color: #252D3A;
-    -fx-border-radius: 16;
-    -fx-border-width: 1;
-    -fx-padding: 22;
-}
-
-.chart-card {
-    -fx-spacing: 15;
-}
-
-.usage-card {
-    -fx-spacing: 18;
-}
-
-.chart-title,
-.usage-title {
-    -fx-text-fill: #8993A2;
-    -fx-font-size: 12px;
-}
-
-/* BAR CHART */
-.chart {
-    -fx-background-color: transparent;
-    -fx-padding: 10;
-}
-
-.chart-plot-background {
-    -fx-background-color: transparent;
-}
-
-.chart-vertical-grid-lines {
-    -fx-stroke: transparent;
-}
-
-.chart-horizontal-grid-lines {
-    -fx-stroke: transparent;
-}
-
-.axis {
-    -fx-tick-label-fill: #8993A2;
-    -fx-tick-label-font-size: 11px;
-}
-
-.axis-line {
-    -fx-stroke: transparent;
-}
-
-.axis-tick-mark {
-    -fx-stroke: transparent;
-}
-
-.chart-bar {
-    -fx-background-radius: 5 5 0 0;
-}
-
-.default-color0.chart-bar {
-    -fx-bar-fill: #20B5A6;
-}
-
-.default-color1.chart-bar {
-    -fx-bar-fill: #FFB020;
-}
-
-.chart-legend {
-    -fx-background-color: transparent;
-}
-
-.chart-legend-item {
-    -fx-text-fill: #8993A2;
-}
-
-/* VERBRUIK PER MOMENT VAN DE DAG */
-.usage-breakdown {
-    -fx-spacing: 18;
-}
-
-.usage-row {
-    -fx-spacing: 8;
-}
-
-.usage-row-header {
-    -fx-alignment: center-left;
-}
-
-.usage-label {
-    -fx-text-fill: #E8EDF3;
-    -fx-font-size: 13px;
-}
-
-.usage-percentage {
-    -fx-text-fill: #E8EDF3;
-    -fx-font-size: 13px;
-}
-
-.usage-percentage-highlight {
-    -fx-text-fill: #FFB020;
-    -fx-font-size: 13px;
-}
-
-.usage-progress {
-    -fx-pref-height: 9px;
-    -fx-min-height: 9px;
-    -fx-max-height: 9px;
-    -fx-background-color: transparent;
-}
-
-.usage-progress .track {
-    -fx-background-color: #202936;
-    -fx-background-radius: 10;
-}
-
-.usage-progress .bar {
-    -fx-background-color: #20B5A6;
-    -fx-background-radius: 10;
-    -fx-background-insets: 0;
-}
-
-.usage-progress-highlight .bar {
-    -fx-background-color: #FFB020;
-}
-
-.usage-description {
-    -fx-text-fill: #8993A2;
-    -fx-font-size: 12px;
-    -fx-wrap-text: true;
-}
-
-/* STATISTIEKEN CONTAINER */
+/* STATISTICS CARDS */
 .stats-container {
     -fx-spacing: 20px;
     -fx-alignment: CENTER;
-    -fx-pref-height: 139px;
-    -fx-max-width: Infinity;
 }
 
-/* STATISTIEKKAARTEN */
 .stat-card {
     -fx-background-color: #121925;
     -fx-background-radius: 16px;
@@ -342,13 +82,32 @@
     -fx-padding: 22px;
     -fx-spacing: 10px;
     -fx-alignment: CENTER_LEFT;
-    -fx-pref-height: 139px;
-    -fx-min-height: 139px;
-    -fx-pref-width: 1px;
-    -fx-max-width: Infinity;
 }
 
-/* CHART PANEL */
+.stat-title {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.stat-comparison {
+    -fx-text-fill: #20B5A6;
+    -fx-font-size: 12px;
+}
+
+/* CHARTS CONTAINER */
+.charts-container {
+    -fx-alignment: TOP_LEFT;
+    -fx-hgap: 20px;
+}
+
+/* LEFT CHART PANEL */
 .chart-card {
     -fx-background-color: #121925;
     -fx-background-radius: 16px;
@@ -360,7 +119,6 @@
     -fx-alignment: TOP_LEFT;
 }
 
-/* CHART TITLE */
 .chart-title {
     -fx-text-fill: #E8EDF3;
     -fx-font-size: 16px;
@@ -377,10 +135,7 @@
     -fx-background-color: transparent;
 }
 
-.usage-chart .chart-vertical-grid-lines {
-    -fx-stroke: #252D3A;
-}
-
+.usage-chart .chart-vertical-grid-lines,
 .usage-chart .chart-horizontal-grid-lines {
     -fx-stroke: #252D3A;
 }
@@ -399,13 +154,17 @@
     -fx-bar-fill: #20B5A6;
 }
 
+.usage-chart .default-color1.chart-bar {
+    -fx-bar-fill: #8993A2;
+}
+
 .usage-chart .chart-legend {
     -fx-background-color: transparent;
 }
 
 /* CHART LEGEND */
 .chart-legend {
-    -fx-spacing: 25px;
+    -fx-spacing: 10px;
     -fx-alignment: CENTER_LEFT;
 }
 
@@ -417,4 +176,95 @@
 .legend-previous {
     -fx-text-fill: #8993A2;
     -fx-font-size: 12px;
+}
+
+.legend-current-color {
+    -fx-background-color: #20B5A6;
+    -fx-min-width: 10px;
+    -fx-min-height: 10px;
+    -fx-pref-width: 10px;
+    -fx-pref-height: 10px;
+    -fx-max-width: 10px;
+    -fx-max-height: 10px;
+    -fx-background-radius: 3px;
+}
+
+.legend-previous-color {
+    -fx-background-color: #8993A2;
+    -fx-min-width: 10px;
+    -fx-min-height: 10px;
+    -fx-pref-width: 10px;
+    -fx-pref-height: 10px;
+    -fx-max-width: 10px;
+    -fx-max-height: 10px;
+    -fx-background-radius: 3px;
+}
+
+/* RIGHT USAGE PANEL */
+.usage-card {
+    -fx-background-color: #121925;
+    -fx-background-radius: 16px;
+    -fx-border-color: #252D3A;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 22px;
+    -fx-spacing: 15px;
+    -fx-alignment: TOP_LEFT;
+}
+
+/* USAGE BREAKDOWN */
+.usage-title {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.time-section {
+    -fx-spacing: 8px;
+}
+
+.time-label {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 13px;
+}
+
+.time-percentage {
+    -fx-text-fill: #E8EDF3;
+    -fx-font-size: 13px;
+}
+
+.time-percentage-highlight {
+    -fx-text-fill: #FFAE1F;
+    -fx-font-size: 13px;
+}
+
+.usage-progress {
+    -fx-accent: #20B5A6;
+    -fx-pref-height: 10px;
+    -fx-min-height: 10px;
+    -fx-max-height: 10px;
+}
+
+.usage-progress-highlight {
+    -fx-accent: #FFAE1F;
+    -fx-pref-height: 10px;
+    -fx-min-height: 10px;
+    -fx-max-height: 10px;
+}
+
+.usage-progress .track,
+.usage-progress-highlight .track {
+    -fx-background-color: #1B2430;
+    -fx-background-radius: 10px;
+}
+
+.usage-progress .bar,
+.usage-progress-highlight .bar {
+    -fx-background-radius: 10px;
+}
+
+.usage-description {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 12px;
+    -fx-wrap-text: true;
 }
